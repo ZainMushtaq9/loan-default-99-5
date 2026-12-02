@@ -1,0 +1,37 @@
+rows = 119384
+train_n_full = 95507
+test_n_full = 23877
+train_n_7feat = 95507
+test_n_7feat = 23877
+dummy_baseline = 0.7354
+full_best_model = Random Forest
+full_best_test_accuracy = 0.9942
+seven_best_model = Random Forest
+seven_best_test_accuracy = 0.9935
+dt_tuned_test_accuracy = 0.9936
+depth3_test_accuracy = 0.9912
+clean_best_model = XGBoost
+clean_best_test_accuracy = 0.8401
+clean_best_precision = 0.8595
+clean_best_recall = 0.4589
+clean_best_f1 = 0.5984
+clean_best_roc_auc = 0.8163
+default_upfront_unique = 1
+default_rate_unique = 1
+default_upfront_value = 2598.7350
+default_rate_value = 4.043794
+full|Logistic Regression|train=0.8313|test=0.8276
+full|Random Forest|train=1.0000|test=0.9942
+full|XGBoost|train=0.9947|test=0.9941
+full|Decision Tree|train=1.0000|test=0.9865
+full|SVM|train=0.9121|test=0.8963
+full|K-Nearest Neighbors|train=0.8997|test=0.8458
+seven|Decision Tree|train=0.9999|test=0.9879|f1=0.9767
+seven|Random Forest|train=0.9999|test=0.9935|f1=0.9876
+seven|XGBoost|train=0.9942|test=0.9935|f1=0.9877
+clean|XGBoost|train=0.8464|test=0.8401|prec=0.8595|rec=0.4589|f1=0.5984|auc=0.8163
+clean|Random Forest|train=0.9949|test=0.8048|prec=0.6729|rec=0.4831|f1=0.5624|auc=0.7783
+clean|Decision Tree|train=0.9950|test=0.7447|prec=0.5080|rec=0.5341|f1=0.5207|auc=0.6785
+depth|3|train=0.9925|test=0.9912
+depth|5|train=0.9941|test=0.9936
+depth|8|train=0.9942|test=0.9936
