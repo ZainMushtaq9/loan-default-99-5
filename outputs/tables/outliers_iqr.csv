@@ -1,0 +1,10 @@
+column,iqr_outliers,percent
+loan_amount,688,0.58
+rate_of_interest,10051,8.42
+Interest_rate_spread,8637,7.23
+Upfront_charges,4898,4.1
+property_value,2850,2.39
+income,1817,1.52
+Credit_Score,0,0.0
+LTV,361,0.3
+term,20623,17.27

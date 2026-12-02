@@ -1,0 +1,10 @@
+feature,corr_with_status
+income,-0.1567
+property_value,-0.1045
+loan_amount,-0.1007
+Upfront_charges,-0.046
+term,-0.0111
+LTV,0.003
+Credit_Score,0.0032
+Interest_rate_spread,0.0042
+rate_of_interest,0.0066

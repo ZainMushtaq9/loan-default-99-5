@@ -1,0 +1,4 @@
+max_depth,Train Accuracy,Test Accuracy
+3,0.9925,0.9912
+5,0.9941,0.9936
+8,0.9942,0.9936

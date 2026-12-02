@@ -1,0 +1,4 @@
+Model,Train Accuracy,Test Accuracy,Precision,Recall,F1,ROC-AUC
+XGBoost,0.8464,0.8401,0.8595,0.4589,0.5984,0.8163
+Random Forest,0.9949,0.8048,0.6729,0.4831,0.5624,0.7783
+Decision Tree,0.995,0.7447,0.508,0.5341,0.5207,0.6785

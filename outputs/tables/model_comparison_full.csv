@@ -1,0 +1,7 @@
+Model,Train Accuracy,Test Accuracy,Train Precision,Test Precision,Train Recall,Test Recall,Train F1,Test F1,Note
+Logistic Regression,0.8313,0.8276,0.8242,0.8201,0.8313,0.8276,0.8252,0.8206,
+Random Forest,1.0,0.9942,1.0,0.9943,1.0,0.9942,1.0,0.9942,
+XGBoost,0.9947,0.9941,0.9948,0.9943,0.9947,0.9941,0.9947,0.9942,
+Decision Tree,1.0,0.9865,1.0,0.9865,1.0,0.9865,1.0,0.9865,
+SVM,0.9121,0.8963,,0.8968,,0.8963,,0.8965,"trained on a stratified 20,000-row subsample of the train set"
+K-Nearest Neighbors,0.8997,0.8458,,0.8458,,0.8458,,0.8458,"trained on a stratified 20,000-row subsample of the train set"
