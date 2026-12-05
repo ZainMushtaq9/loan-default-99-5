@@ -1,73 +1,40 @@
-# Loan Default Prediction — Loan Default Dataset
+# Loan Default Prediction: The 99.5% Was a Leak — The Honest Number Is 85.57%
 
-Loan default classification on 119,384 loans, with a leakage check that
-changes the headline: two columns carry the answer for every defaulted loan,
-so the honest verified number comes from a clean run without them.
+Predict whether a loan defaults on 119,384 loans — after removing four leaking columns, including one that is constant for every defaulted row.
 
-- **Dataset:** Loan Default, ML-ready loan file — 119,384 rows, 24 columns, target `Status` (0 = non-default, 88,118; 1 = default, 31,266)
-- **Notebook:** `loan-default-99-5.ipynb` (45 code cells, 0 markdown cells, executed, no errors)
-- **Full report:** `REPORT.md`
+## Results
 
-## Verified results (clean run, test n = 23,877)
+| Model | Test accuracy | Precision (macro) | Recall (macro) | F1 (macro) | ROC-AUC | CV accuracy (3-fold) |
+|---|---|---|---|---|---|---|
+| XGBoost | 0.8557 | 0.8488 | 0.7592 | 0.7883 | 0.8434 | 0.8544 |
+| Gradient Boosting | 0.8533 | 0.8584 | 0.7459 | 0.7786 | 0.8398 | — |
+| Random Forest | 0.8493 | 0.8395 | 0.7494 | 0.7781 | 0.8307 | — |
+| Decision Tree | 0.7652 | 0.6980 | 0.7036 | 0.7006 | 0.7036 | — |
+| Logistic Regression | 0.7600 | 0.7128 | 0.5710 | 0.5658 | 0.6852 | — |
 
-The two leaking columns are `Upfront_charges` and `rate_of_interest`: every
-one of the 31,266 defaulted loans has exactly the same value of each
-(`Upfront_charges` = 2598.735, `rate_of_interest` = 4.043794, standard
-deviation 0.0), while non-default loans spread across 45,684 and 74 distinct
-values. With those columns in, Random Forest scores 0.9942 on the test set —
-but that number measures the leak, not the loan. Without them, the verified
-results are:
+- Test set: **23,876 held-out loans** with **6,253 defaults**: the best model catches **3,480** and misses **2,773** (default recall 0.5565).
+- The leak, fixed and verified: `Interest_rate_spread` is constant at 0.441357 for every defaulted row; it, `rate_of_interest`, `Upfront_charges` and the target's text copy `Status_str` were dropped before modelling.
+- Credit_Score — the variable that should predict default — correlates **0.003** with it, and the default rate is flat (0.255–0.267) across every credit band. That is the ceiling.
+- Final live demo in the notebook: **3/3 CORRECT** on the first three held-out test loans (all non-defaults).
 
-| Model | Test accuracy | Precision | Recall | F1 | ROC-AUC |
-|---|---|---|---|---|---|
-| **XGBoost (clean)** | **0.8401** | 0.8595 | 0.4589 | 0.5984 | 0.8163 |
-| Random Forest (clean) | 0.8048 | 0.6729 | 0.4831 | 0.5624 | 0.7783 |
-| Decision Tree (clean) | 0.7447 | 0.5080 | 0.5341 | 0.5207 | 0.6785 |
-| Majority-class baseline | 0.7354 | — | — | — | — |
+## Data
 
-Clean XGBoost gets 20,058 of 23,877 test loans right (0.8401), beating the
-majority baseline (0.7354) by 10.5 points. It is very good at spotting
-non-defaults (recall 0.9737) and catches only 45.89% of defaults — the
-per-class table is in `REPORT.md` §5. The 99.5% figure in the baseline's
-title does not hold once the leaking columns are removed.
+Loan records in `loan_cleaned.csv` (119,384 rows): borrower, loan, property and target columns. After dropping the four leaking columns, 19 features remain (6 numeric, 13 categorical). The file is **not** shipped in the repository — place it beside the notebook before running. Missing values 0, exact duplicates 0; 119,380 rows after cleaning.
 
-With the leaking columns kept in (for comparison only, same 80/20 split,
-seed 42): Random Forest 0.9942, XGBoost 0.9941, Decision Tree 0.9865,
-Logistic Regression 0.8276, SVM 0.8963, KNN 0.8458 (SVM and KNN trained on a
-stratified 20,000-row subsample of the training set).
+![Test accuracy by model](figures/model-comparison.png)
 
-**What the data says:** income is the strongest genuine signal — default
-rate 37.57% for income under 3,000 vs 18.78% above 9,000; LTV above 100
-defaults at 84.26% vs 20.12% for LTV 60–75; loans under 100k default at
-39.83% vs 16.69% above 500k; lump-sum-payment loans default at 78.49% vs
-24.89% without. Credit score bands barely differ (25.75%–31.25%), and the
-two leaking columns together carry 96.25% of a full-feature tree's
-importance (Upfront 0.7098, rate 0.2527).
+![Confusion matrix, XGBoost](figures/confusion-matrix.png)
 
-## Graphs
+![XGBoost top 15 feature importances](figures/feature-importance.png)
 
-![Target balance](outputs/figures/eda04_target_balance.png)
-![Upfront charges and rate by target — the leak](outputs/figures/eda11_upfront_by_target.png)
-![Confusion matrix, clean run](outputs/figures/confusion_matrix_clean.png)
-![ROC curves, clean run](outputs/figures/roc_curves_clean.png)
-![Model comparison, clean run](outputs/figures/model_comparison_clean.png)
-![Feature importance, full features](outputs/figures/feature_importance.png)
+![Default rate by Credit_Score band — flat across every band](figures/default-rate-by-band.png)
 
-## What's inside
+## Files
 
-- `loan-default-99-5.ipynb` — clean notebook: 45 code cells only (0 markdown cells), 30 EDA code cells (EDA 1–EDA 30), leakage check, six-model comparison, seven-feature models, grid search, and a clean re-run without the two leaking columns
-- `data/loan_cleaned.csv` — dataset (119,384 rows)
-- `outputs/figures/` — 30 PNG charts
-- `outputs/tables/` — 31 CSV tables (model comparisons, tuning results, classification reports, dataset summary, …)
+- `38-loan-default-99-5-github.ipynb` — the full analysis, 33 code cells, executed with stored outputs (0 errors).
+- `REPORT.md` — the complete report: gap, innovation, methodology, dataset, results, validation, prediction demo, future plan, references, and rerun notes.
+- `figures/` — the notebook's plot outputs: confusion-matrix.png, default-rate-by-band.png, feature-importance.png, model-comparison.png.
 
-## How to run
+## Rerunning
 
-```bash
-cd 38-loan-default-99-5
-~/workspace/venv_nb/bin/python -m nbconvert --to notebook --execute \
-loan-default-99-5.ipynb \
---output loan-default-99-5.ipynb \
---ExecutePreprocessor.timeout=1800
-```
-
-Runs in about 15 minutes and regenerates `outputs/figures/` and `outputs/tables/`.
+Python 3.12 with NumPy, pandas, Matplotlib, Seaborn, scikit-learn and XGBoost. Place `loan_cleaned.csv` in the same folder as the notebook and run it top to bottom — it regenerates `results_summary.csv`. All random seeds are fixed (`random_state=42`), so a rerun gives the same numbers.
